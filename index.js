@@ -3,7 +3,7 @@ const app = express();
 const cors = require("cors");
 const dotenv = require("dotenv");
 const port = process.env.PORT || 5000;
-const { MongoClient, ServerApiVersion } = require("mongodb");
+const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 
 dotenv.config();
 
@@ -115,6 +115,25 @@ async function run() {
       const result = await expensesCollection.find(query).toArray();
       res.send(result);
     });
+
+
+    app.delete("/income/:id", async(req, res) => {
+      const id = req.params.id;
+      const query = {_id : new ObjectId(id)};
+
+      const result = await incomesCollection.deleteOne(query);
+      res.send(result);
+    })
+
+     app.delete("/expenses/:id", async(req, res) => {
+      const id = req.params.id;
+      const query = {_id : new ObjectId(id)};
+
+      const result = await expensesCollection.deleteOne(query);
+      res.send(result);
+    })
+
+    
 
 
 
